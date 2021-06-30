@@ -1,0 +1,25 @@
+Option Strict On
+Module StartupConsole
+    Sub Main()
+        LicenseLoad()
+        Console.Clear()
+        StartupSettings()
+        Console.Clear()
+        DeveloperCaller()
+        Console.Clear()
+        CheckServers()
+        Console.Clear()
+        CheckForUpdates()
+        Console.Clear()
+        ConsoleHub()
+        Console.WriteLine()
+        Try
+            LoginService.StartAsync().GetAwaiter().GetResult()
+        Catch exStartupConsole As Exception
+            Dim exErrorData As Exception = exStartupConsole
+            strDiagnostics0 = exErrorData.Message
+            DiagnosticsLoad(0)
+            Console.WriteLine("The discord bot has failed to startup please check your setting file")
+        End Try
+    End Sub
+End Module
