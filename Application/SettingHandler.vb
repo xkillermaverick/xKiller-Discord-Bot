@@ -4,6 +4,7 @@ Module SettingHandler
     Private strSettingsRawData As String()
     Private intSettings, intSettingsRepairData0, intSettingsRepairData1, intSettingsRepairData2, intSettingsRepairData3, intSettingsRepairData4 As Integer
     Public Sub StartupSettings()
+        Console.Clear()
         Console.WriteLine(strProductName & " Settings Assistant")
         If File.Exists(strSettingsLocation) Then
             strSettingsRawData = File.ReadAllLines(strSettingsLocation)
@@ -11,36 +12,42 @@ Module SettingHandler
             Try
                 If intSettings = 0 Then
                     WriteSettings()
+                    StartupSettings()
                 ElseIf intSettings = 1 Then
                     strSettingsRepairData0 = strSettingsRawData(0)
                     strSettingsRepairData1 = "Null"
                     strSettingsRepairData2 = "Null"
                     strSettingsRepairData3 = "Null"
                     strSettingsRepairData4 = "Null"
+                    LoadupSettings()
                 ElseIf intSettings = 2 Then
                     strSettingsRepairData0 = strSettingsRawData(0)
                     strSettingsRepairData1 = strSettingsRawData(1)
                     strSettingsRepairData2 = "Null"
                     strSettingsRepairData3 = "Null"
                     strSettingsRepairData4 = "Null"
+                    LoadupSettings()
                 ElseIf intSettings = 3 Then
                     strSettingsRepairData0 = strSettingsRawData(0)
                     strSettingsRepairData1 = strSettingsRawData(1)
                     strSettingsRepairData2 = strSettingsRawData(2)
                     strSettingsRepairData3 = "Null"
                     strSettingsRepairData4 = "Null"
+                    LoadupSettings()
                 ElseIf intSettings = 4 Then
                     strSettingsRepairData0 = strSettingsRawData(0)
                     strSettingsRepairData1 = strSettingsRawData(1)
                     strSettingsRepairData2 = strSettingsRawData(2)
                     strSettingsRepairData3 = strSettingsRawData(3)
                     strSettingsRepairData4 = "Null"
+                    LoadupSettings()
                 Else
                     strSettingsRepairData0 = strSettingsRawData(0)
                     strSettingsRepairData1 = strSettingsRawData(1)
                     strSettingsRepairData2 = strSettingsRawData(2)
                     strSettingsRepairData3 = strSettingsRawData(3)
                     strSettingsRepairData4 = strSettingsRawData(4)
+                    LoadupSettings()
                 End If
             Catch exStartupSettings As Exception
                 Dim exErrorData As Exception = exStartupSettings
@@ -48,7 +55,6 @@ Module SettingHandler
                 DiagnosticsLoad(1)
                 Console.WriteLine("There was an error attempting to reading your settings file")
             End Try
-            LoadupSettings()
         Else
             WriteSettings()
             StartupSettings()
@@ -123,51 +129,30 @@ Module SettingHandler
         WriteSettings()
     End Sub
     Public Sub WriteSettings()
-        If File.Exists(strSettingsLocation) Then
-            File.WriteAllText(strSettingsLocation, "")
-            Using stwSettingsData = New StreamWriter(strSettingsLocation)
-                stwSettingsData.WriteLine("[" & strProductName & "]")
-                If strPrefix.Equals("Prefix=Null", StringComparison.OrdinalIgnoreCase) Or strPrefix.Equals("Prefix=", StringComparison.OrdinalIgnoreCase) Or strPrefix.Equals("Prefix", StringComparison.OrdinalIgnoreCase) Then
-                    stwSettingsData.WriteLine("Prefix=Null")
-                Else
-                    stwSettingsData.WriteLine("Prefix=" + strPrefix)
-                End If
-                If strToken.Equals("Token=Null", StringComparison.OrdinalIgnoreCase) Or strToken.Equals("Token=", StringComparison.OrdinalIgnoreCase) Or strToken.Equals("Token", StringComparison.OrdinalIgnoreCase) Then
-                    stwSettingsData.WriteLine("Token=Null")
-                Else
-                    stwSettingsData.WriteLine("Token=" + strToken)
-                End If
-                If strUpdate.Equals("Update=Null", StringComparison.OrdinalIgnoreCase) Or strUpdate.Equals("Update=", StringComparison.OrdinalIgnoreCase) Or strUpdate.Equals("Update", StringComparison.OrdinalIgnoreCase) Then
-                    stwSettingsData.WriteLine("Update=Null")
-                Else
-                    stwSettingsData.WriteLine("Update=" + strUpdate)
-                End If
-                If intSettings = 5 And strSettingsRepairData4.Contains("Developer") Then
-                    If strDeveloper.Equals("Developer=Null", StringComparison.OrdinalIgnoreCase) Or strDeveloper.Equals("Developer=", StringComparison.OrdinalIgnoreCase) Or strDeveloper.Equals("Developer", StringComparison.OrdinalIgnoreCase) Then
-                        stwSettingsData.WriteLine("Developer=Null")
-                    Else
-                        stwSettingsData.WriteLine("Developer=" + strDeveloper)
-                    End If
-                End If
-            End Using
-            If intSettings = 0 Then
-                File.WriteAllText(strSettingsLocation, "")
-                Using stwSettingsData = New StreamWriter(strSettingsLocation)
-                    stwSettingsData.WriteLine("[" & strProductName & "]")
-                    stwSettingsData.WriteLine("Prefix=Null")
-                    stwSettingsData.WriteLine("Token=Null")
-                    stwSettingsData.WriteLine("Update=Null")
-                End Using
-            End If
-        Else
-            File.WriteAllText(strSettingsLocation, "")
-            Using stwSettingsData = New StreamWriter(strSettingsLocation)
-                stwSettingsData.WriteLine("[" & strProductName & "]")
+        File.WriteAllText(strSettingsLocation, "")
+        Using stwSettingsData = New StreamWriter(strSettingsLocation)
+            stwSettingsData.WriteLine("[" & strProductName & "]")
+            If strPrefix = "Null" Then
                 stwSettingsData.WriteLine("Prefix=Null")
+            Else
+                stwSettingsData.WriteLine("Prefix=" + strPrefix)
+            End If
+            If strToken = "Null" Then
                 stwSettingsData.WriteLine("Token=Null")
+            Else
+                stwSettingsData.WriteLine("Token=" + strToken)
+            End If
+            If strUpdate = "Null" Then
                 stwSettingsData.WriteLine("Update=Null")
-            End Using
-        End If
+            Else
+                stwSettingsData.WriteLine("Update=" + strUpdate)
+            End If
+            If strDeveloper = "Null" Then
+                stwSettingsData.WriteLine("Developer=False")
+            Else
+                stwSettingsData.WriteLine("Developer=" + strDeveloper)
+            End If
+        End Using
     End Sub
     Public Sub LoadupSettings()
         Try

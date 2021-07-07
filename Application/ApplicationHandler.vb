@@ -3,13 +3,14 @@ Imports System.Net
 Imports System.Threading
 
 Module ApplicationHandler
-    Public intServerStatus As Integer
+    Public intServerStatus, intArgumentToken, intArgumentPrefix, intArgumentUpdate, intArgumentDeveloper As Integer
     Public strToken As String = "Null"
     Public strPrefix As String = "Null"
     Public strUpdate As String = "Null"
     Public strDeveloper As String = "Null"
     Public strUpdateStatus As String = "Null"
     Public strOnlineMessage As String = "Null"
+    Public strArguments() As String = Environment.GetCommandLineArgs()
     Public strProductDirectory As String = AppDomain.CurrentDomain.BaseDirectory
     Public strProductName As String = Reflection.Assembly.GetEntryAssembly.GetName().Name
     Public strProductVersion As String = GetType(StartupConsole).Assembly.GetName().Version.ToString
@@ -67,6 +68,42 @@ Module ApplicationHandler
             Loop
         End If
     End Sub
+    Public Sub ArgumentsLoad()
+        Console.WriteLine(strProductName & " Argument Validation")
+        intArgumentPrefix = Array.IndexOf(strArguments, "-p")
+        intArgumentToken = Array.IndexOf(strArguments, "-t")
+        intArgumentUpdate = Array.IndexOf(strArguments, "-u")
+        intArgumentDeveloper = Array.IndexOf(strArguments, "-d")
+        If Not intArgumentPrefix = -1 Then
+            strPrefix = strArguments(intArgumentPrefix + 1)
+        Else
+            Console.WriteLine("The Prefix Argument was not found")
+        End If
+        If Not intArgumentToken = -1 Then
+            strToken = strArguments(intArgumentToken + 1)
+        Else
+            Console.WriteLine("The Token Argument was not found")
+        End If
+        If Not intArgumentUpdate = -1 Then
+            If strArguments(intArgumentUpdate + 1) = "False" Or strArguments(intArgumentUpdate + 1) = "True" Then
+                strUpdate = strArguments(intArgumentUpdate + 1)
+            Else
+                Console.WriteLine("The Update Argument was invalid")
+            End If
+        Else
+            Console.WriteLine("The Update Argument was not found")
+        End If
+        If Not intArgumentDeveloper = -1 Then
+            If strArguments(intArgumentDeveloper + 1) = "False" Or strArguments(intArgumentDeveloper + 1) = "True" Or strArguments(intArgumentDeveloper + 1) = "Silenced" Then
+                strDeveloper = strArguments(intArgumentDeveloper + 1)
+            Else
+                Console.WriteLine("The Developer Argument was invalid")
+            End If
+        Else
+            Console.WriteLine("The Developer Argument was not found")
+        End If
+        Thread.Sleep(3000)
+    End Sub
     Public Function DiagnosticsLoad(intDiagnosticsPoint As Integer) As Integer
         If strDeveloper.Equals("True", StringComparison.OrdinalIgnoreCase) Or strDeveloper.Equals("Silenced", StringComparison.OrdinalIgnoreCase) Then
             Console.Clear()
@@ -112,7 +149,6 @@ Module ApplicationHandler
         End If
         Return intDiagnosticsPoint = -2
     End Function
-
     Public Sub DeveloperCaller()
         If strDeveloper.Equals("True", StringComparison.OrdinalIgnoreCase) Then
             Console.WriteLine(strProductName & " Developer Console")

@@ -3,6 +3,8 @@ Module StartupConsole
     Sub Main()
         LicenseLoad()
         Console.Clear()
+        ArgumentsLoad()
+        Console.Clear()
         StartupSettings()
         Console.Clear()
         DeveloperCaller()
