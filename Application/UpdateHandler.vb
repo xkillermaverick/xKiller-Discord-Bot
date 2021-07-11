@@ -12,28 +12,30 @@ Module UpdateHandler
         strUpdateStatus = "Checking for old updates"
         Console.WriteLine(strUpdateStatus)
         If File.Exists(strProductLocation & ".bak") Then
-            strUpdateStatus = "Deleting old updates"
-            Console.WriteLine(strUpdateStatus)
-            Try
-                File.Delete(strProductLocation & ".bak")
-            Catch exUpdateHandler As Exception
-                Dim exErrorData As Exception = exUpdateHandler
-                strDiagnostics8 = exErrorData.Message
-                DiagnosticsLoad(8)
-                strUpdateStatus = "An error has occurred while renaming the current application"
+            If intInstallType < 0 Then
+                strUpdateStatus = "Deleting old updates"
                 Console.WriteLine(strUpdateStatus)
-            End Try
+                Try
+                    File.Delete(strProductLocation & ".bak")
+                Catch exUpdateHandler As Exception
+                    Dim exErrorData As Exception = exUpdateHandler
+                    strDiagnostics8 = exErrorData.Message
+                    DiagnosticsLoad(8)
+                    strUpdateStatus = "An error has occurred while renaming the current application"
+                    Console.WriteLine(strUpdateStatus)
+                End Try
+            End If
         Else
             strUpdateStatus = "No old updates found"
             Console.WriteLine(strUpdateStatus)
         End If
         If intServerStatus = 0 Then
-            strUpdateStatus = "Checking for updates is temporary disabled"
+            strUpdateStatus = "Checking for updates is temporary disabled due to our servers being unreachable"
             Console.WriteLine(strUpdateStatus)
             Return
         End If
         If strUpdate = String.Empty Or strUpdate.Equals("Null", StringComparison.OrdinalIgnoreCase) Or strUpdate.Equals("False", StringComparison.OrdinalIgnoreCase) Then
-            strUpdateStatus = "Checking for updates is disabled"
+            strUpdateStatus = "Checking for updates is disabled by the user"
             Console.WriteLine(strUpdateStatus)
             Return
         Else
@@ -59,15 +61,24 @@ Module UpdateHandler
                 strUpdateStatus = "Up to date"
                 Console.WriteLine(strUpdateStatus)
             Else
-                strUpdateStatus = "Currently Downloading"
+                strUpdateStatus = "New update is available"
                 Console.WriteLine(strUpdateStatus)
-                DownloadUpdate()
+                If intInstallType < 0 Then
+                    DownloadUpdate()
+                Else
+                    strUpdateStatus = "New update is available but self update is not allowed"
+                    Console.WriteLine(strUpdateStatus)
+                End If
             End If
         End If
     End Sub
     Public Sub DownloadUpdate()
+        strUpdateStatus = "Checking for old archive from other updates"
+        Console.WriteLine(strUpdateStatus)
         If File.Exists(strDownloadLocation) Then
             Try
+                strUpdateStatus = "Deleting old archive from other updates"
+                Console.WriteLine(strUpdateStatus)
                 File.Delete(strDownloadLocation)
             Catch exUpdateHandler As Exception
                 Dim exErrorData As Exception = exUpdateHandler
@@ -78,6 +89,8 @@ Module UpdateHandler
             End Try
         Else
             Try
+                strUpdateStatus = "Currently Downloading"
+                Console.WriteLine(strUpdateStatus)
                 Dim webDownload As New WebClient()
                 webDownload.DownloadFile(strDownloadUrl, strDownloadLocation)
                 strUpdateStatus = "Download Complete"

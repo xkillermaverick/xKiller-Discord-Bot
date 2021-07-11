@@ -56,6 +56,7 @@ Module SettingHandler
                 Console.WriteLine("There was an error attempting to reading your settings file")
             End Try
         Else
+            Directory.CreateDirectory(strProductApplicationFolder)
             WriteSettings()
             StartupSettings()
         End If

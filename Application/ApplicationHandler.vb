@@ -1,26 +1,33 @@
 ﻿Imports System.IO
 Imports System.Net
 Imports System.Threading
+Imports System.Environment
+Imports System.Reflection
 
 Module ApplicationHandler
-    Public intServerStatus, intArgumentToken, intArgumentPrefix, intArgumentUpdate, intArgumentDeveloper As Integer
+    Public intInstallType As Integer = 1
     Public strToken As String = "Null"
     Public strPrefix As String = "Null"
     Public strUpdate As String = "Null"
     Public strDeveloper As String = "Null"
     Public strUpdateStatus As String = "Null"
     Public strOnlineMessage As String = "Null"
-    Public strArguments() As String = Environment.GetCommandLineArgs()
-    Public strProductDirectory As String = AppDomain.CurrentDomain.BaseDirectory
-    Public strProductName As String = Reflection.Assembly.GetEntryAssembly.GetName().Name
-    Public strProductVersion As String = GetType(StartupConsole).Assembly.GetName().Version.ToString
-    Public strSettingsLocation As String = Path.Combine(strProductDirectory, strProductName & ".ini")
+    Public strProductDeveloper As String = CType(Attribute.GetCustomAttribute(Assembly.GetExecutingAssembly(), GetType(AssemblyCompanyAttribute), False), AssemblyCompanyAttribute).Company
+    Public strSystemApplicationFolder As String = GetFolderPath(SpecialFolder.ApplicationData)
     Public strProductLocation As String = Process.GetCurrentProcess().MainModule.FileName
+    Public strArguments() As String = GetCommandLineArgs()
+    Public strProductDirectory As String = AppDomain.CurrentDomain.BaseDirectory
+    Public strProductName As String = Assembly.GetEntryAssembly.GetName().Name
+    Public strProductVersion As String = GetType(StartupConsole).Assembly.GetName().Version.ToString
+    Public strProductCompanyFolder As String = Path.Combine(strSystemApplicationFolder, strProductDeveloper)
+    Public strProductApplicationFolder As String = Path.Combine(strProductCompanyFolder, strProductName)
+    Public strSettingsLocation As String = Path.Combine(strProductApplicationFolder, strProductName & ".ini")
     Public strDownloadLocation As String = Path.Combine(strProductDirectory, "xkdiscordbot-latest.zip")
+    Public intServerStatus, intArgumentToken, intArgumentPrefix, intArgumentUpdate, intArgumentDeveloper As Integer
     Public strHashUrl As String = "https://engine.xkillerclan.com/applications/discord/hash.html"
     Public strVersionUrl As String = "https://engine.xkillerclan.com/applications/discord/version.html"
     Public strMessageUrl As String = "https://engine.xkillerclan.com/applications/discord/message.html"
-    Public strDownloadUrl As String = "https://download.xkillerclan.com/xkillerclan/discord/windows/xkdiscordbot-latest.zip"
+    Public strDownloadUrl As String = "https://download.xkillerclan.com/applications/discord/windows/xkdiscordbot-latest.zip"
     Public strDiagnostics0, strDiagnostics1, strDiagnostics2, strDiagnostics3, strDiagnostics4, strDiagnostics5, strDiagnostics6, strDiagnostics7, strDiagnostics8, strDiagnostics9, strDiagnostics10, strDiagnostics11, strDiagnostics12, strDiagnostics13, strDiagnostics14, strDiagnostics15, strDiagnostics16 As String
     Public Sub ConsoleHub()
         Console.WriteLine("Welcome to " & strProductName)

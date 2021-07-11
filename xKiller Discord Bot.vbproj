@@ -6,9 +6,9 @@
     <TargetFramework>net5.0</TargetFramework>
     <Authors>xKillerMaverick</Authors>
     <Company>xKiller Clan</Company>
-    <AssemblyVersion>1.7.6.0</AssemblyVersion>
-    <FileVersion>1.7.6.0</FileVersion>
-    <Version>1.7.6</Version>
+    <AssemblyVersion>1.7.10.0</AssemblyVersion>
+    <FileVersion>1.7.10.0</FileVersion>
+    <Version>1.7.10</Version>
     <PackageProjectUrl>projects.xkillerclan.com/applications/discordbot</PackageProjectUrl>
     <Description>A multipurpose discord bot coded in visual basic</Description>
     <Copyright>xKiller Clan</Copyright>
@@ -17,6 +17,7 @@
     <SignAssembly>false</SignAssembly>
     <NeutralLanguage>en-US</NeutralLanguage>
     <StartupObject>Sub Main</StartupObject>
+    <ApplicationIcon>xKiller Discord Bot V2.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>

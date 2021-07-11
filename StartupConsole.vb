@@ -21,7 +21,9 @@ Module StartupConsole
             Dim exErrorData As Exception = exStartupConsole
             strDiagnostics0 = exErrorData.Message
             DiagnosticsLoad(0)
+            Console.ForegroundColor = ConsoleColor.Red
             Console.WriteLine("The discord bot has failed to startup please check your setting file")
+            Console.ResetColor()
         End Try
     End Sub
 End Module
