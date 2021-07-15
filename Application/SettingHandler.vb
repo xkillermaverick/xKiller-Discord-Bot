@@ -53,7 +53,9 @@ Module SettingHandler
                 Dim exErrorData As Exception = exStartupSettings
                 strDiagnostics1 = exErrorData.Message
                 DiagnosticsLoad(1)
+                Console.ForegroundColor = ConsoleColor.Red
                 Console.WriteLine("There was an error attempting to reading your settings file")
+                Console.ResetColor()
             End Try
         Else
             Directory.CreateDirectory(strProductApplicationFolder)
@@ -64,6 +66,7 @@ Module SettingHandler
     Public Sub ConsoleSettings()
         If intSettingsRepairData1 = 0 Or intSettingsRepairData1 = 2 Then
             Console.WriteLine("Please input the prefix the " & strProductName & " will use for acknowledging a command has been sent")
+            Console.Write(strProductDirectory & ">")
             strPrefix = Console.ReadLine()
             If strPrefix.Equals("Exit", StringComparison.OrdinalIgnoreCase) Then
                 Environment.Exit(0)
@@ -73,6 +76,7 @@ Module SettingHandler
         End If
         If intSettingsRepairData2 = 0 Or intSettingsRepairData2 = 2 Then
             Console.WriteLine("Please input the token the " & strProductName & " will use to connect to your discord server")
+            Console.Write(strProductDirectory & ">")
             strToken = Console.ReadLine()
             If strToken.Equals("Exit", StringComparison.OrdinalIgnoreCase) Then
                 Environment.Exit(0)
@@ -82,6 +86,7 @@ Module SettingHandler
         End If
         If intSettingsRepairData3 = 0 Or intSettingsRepairData3 = 2 Then
             Console.WriteLine("Do you want " & strProductName & " to check for updates")
+            Console.Write(strProductDirectory & ">")
             strUpdate = Console.ReadLine()
             If strUpdate.Equals("Yes", StringComparison.OrdinalIgnoreCase) Then
                 strUpdate = "True"
@@ -104,6 +109,7 @@ Module SettingHandler
         If intSettings = 5 And strSettingsRepairData4.Contains("Developer") Then
             If intSettingsRepairData4 = 0 Or intSettingsRepairData4 = 2 Then
                 Console.WriteLine("Do you want " & strProductName & " to enter into developer mode")
+                Console.Write(strProductDirectory & ">")
                 strDeveloper = Console.ReadLine()
                 If strDeveloper.Equals("Yes", StringComparison.OrdinalIgnoreCase) Then
                     strDeveloper = "True"
@@ -117,8 +123,8 @@ Module SettingHandler
                 ElseIf strDeveloper.Equals("False", StringComparison.OrdinalIgnoreCase) Then
                     strDeveloper = "False"
                     intSettingsRepairData4 = 1
-                ElseIf strDeveloper.Equals("Silenced", StringComparison.OrdinalIgnoreCase) Then
-                    strDeveloper = "Silenced"
+                ElseIf strDeveloper.Equals("Silent", StringComparison.OrdinalIgnoreCase) Then
+                    strDeveloper = "Silent"
                     intSettingsRepairData4 = 1
                 ElseIf strDeveloper.Equals("Exit", StringComparison.OrdinalIgnoreCase) Then
                     Environment.Exit(0)
@@ -172,7 +178,9 @@ Module SettingHandler
             Dim exErrorData As Exception = exStartupSettings
             strDiagnostics2 = exErrorData.Message
             DiagnosticsLoad(2)
+            Console.ForegroundColor = ConsoleColor.Red
             Console.WriteLine("There was an error reading the product name in the settings file")
+            Console.ResetColor()
         End Try
         Try
             If strSettingsRepairData1.Contains("Prefix") Then
@@ -190,7 +198,9 @@ Module SettingHandler
             Dim exErrorData As Exception = exStartupSettings
             strDiagnostics3 = exErrorData.Message
             DiagnosticsLoad(3)
+            Console.ForegroundColor = ConsoleColor.Red
             Console.WriteLine("There was an error reading the prefix you set in the settings file")
+            Console.ResetColor()
         End Try
         Try
             If strSettingsRepairData2.Contains("Token") Then
@@ -208,7 +218,9 @@ Module SettingHandler
             Dim exErrorData As Exception = exStartupSettings
             strDiagnostics4 = exErrorData.Message
             DiagnosticsLoad(4)
+            Console.ForegroundColor = ConsoleColor.Red
             Console.WriteLine("There was an error reading your discord token in the settings file")
+            Console.ResetColor()
         End Try
         Try
             If strSettingsRepairData3.Contains("Update") Then
@@ -226,7 +238,9 @@ Module SettingHandler
             Dim exErrorData As Exception = exStartupSettings
             strDiagnostics5 = exErrorData.Message
             DiagnosticsLoad(5)
+            Console.ForegroundColor = ConsoleColor.Red
             Console.WriteLine("There was an error reading your the update setting in the settings file")
+            Console.ResetColor()
         End Try
         Try
 
@@ -247,7 +261,9 @@ Module SettingHandler
             Dim exErrorData As Exception = exStartupSettings
             strDiagnostics6 = exErrorData.Message
             DiagnosticsLoad(6)
+            Console.ForegroundColor = ConsoleColor.Red
             Console.WriteLine("There was an error reading your the developer setting in the settings file")
+            Console.ResetColor()
         End Try
         If intSettingsRepairData0 = 1 And intSettingsRepairData1 = 1 And intSettingsRepairData2 = 1 And intSettingsRepairData3 = 1 Then
             Return
@@ -402,7 +418,9 @@ Module SettingHandler
             Dim exErrorData As Exception = exStartupSettings
             strDiagnostics7 = exErrorData.Message
             DiagnosticsLoad(7)
+            Console.ForegroundColor = ConsoleColor.Red
             Console.WriteLine("There was an error attempting to repairing your settings file")
+            Console.ResetColor()
         End Try
     End Sub
 End Module

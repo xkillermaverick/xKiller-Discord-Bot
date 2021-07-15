@@ -3,9 +3,9 @@ Imports Discord
 Imports Discord.Commands
 Imports Discord.WebSocket
 Imports Microsoft.Extensions.DependencyInjection
-Public Class LoginService
+Public Class StartupService
     Public Shared Async Function StartAsync() As Task
-        Await New LoginService().RunAsync()
+        Await New StartupService().RunAsync()
     End Function
     'Login and connect to Discord
     Private Async Function RunAsync() As Task
