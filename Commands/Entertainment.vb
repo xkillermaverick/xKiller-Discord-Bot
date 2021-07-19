@@ -6,7 +6,6 @@ Imports Discord.Webhook
 
 Public Class Entertainment
     Inherits ModuleBase(Of SocketCommandContext)
-
     <Command("say")>
     <[Alias]("impersonate")>
     <Summary("Uses webhook to post messages, using the same avatar and nickname of the person.")>

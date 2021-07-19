@@ -3,7 +3,6 @@ Imports Discord.Commands
 
 Public Class Developer
     Inherits ModuleBase(Of SocketCommandContext)
-
     <Command("ping")>
     <[Alias]("latency")>
     <Summary("Shows the websocket connection's latency and time it takes to send a message.")>

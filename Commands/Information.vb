@@ -8,7 +8,6 @@ Public Class Information
     Public Sub New(cmsFullAccessCommandService As CommandService)
         cmsReadOnlyCommandService = cmsFullAccessCommandService
     End Sub
-
     <Command("help")>
     <[Alias]("assist")>
     <Summary("Shows the enbeded help menu in the relevent discord channel.")>
@@ -17,5 +16,6 @@ Public Class Information
         Dim helpEmbed = cmsReadOnlyCommandService.GetDefaultHelpEmbed(strUserSelectedCommand, strPrefix)
         Await Context.Channel.SendMessageAsync(embed:=helpEmbed)
     End Function
+
 End Class
 
